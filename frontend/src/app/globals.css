@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:       #0a0a0a;
+  --surface:  #111111;
+  --surface2: #161616;
+  --border:   #222222;
+  --border2:  #2a2a2a;
+  --text:     #e0e0e0;
+  --muted:    #555555;
+  --dim:      #333333;
+
+  /* Bloomberg accent palette */
+  --orange:   #f56a00;
+  --orange-d: rgba(245, 106, 0, 0.15);
+  --green:    #00c27a;
+  --green-d:  rgba(0, 194, 122, 0.12);
+  --red:      #e5383b;
+  --red-d:    rgba(229, 56, 59, 0.12);
+  --blue:     #2979ff;
+  --blue-d:   rgba(41, 121, 255, 0.12);
+  --yellow:   #ffd600;
+  --yellow-d: rgba(255, 214, 0, 0.12);
+  --purple:   #9c27b0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--dim); }
+::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+/* ─── Bloomberg Panel ─────────────────────────────────────── */
+.bb-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--orange);
+}
+
+.bb-panel-header {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bb-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bb-value {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.bb-value-sm {
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text);
+}
+
+.bb-value-lg {
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text);
+  line-height: 1;
+}
+
+/* ─── Stat cell ──────────────────────────────────────────── */
+.bb-stat {
+  padding: 8px 10px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.bb-stat:last-child { border-right: none; }
+
+/* ─── Table ──────────────────────────────────────────────── */
+.bb-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.bb-table th {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  background: var(--surface2);
+  position: sticky;
+  top: 0;
+}
+.bb-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  color: #aaaaaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+.bb-table tr:hover td { background: rgba(245,106,0,0.04); color: var(--text); }
+
+/* ─── Status dots ────────────────────────────────────────── */
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-green  { background: var(--green); box-shadow: 0 0 4px var(--green); }
+.dot-red    { background: var(--red);   box-shadow: 0 0 4px var(--red); }
+.dot-orange { background: var(--orange); box-shadow: 0 0 4px var(--orange); }
+.dot-dim    { background: var(--dim); }
+
+.dot-pulse { animation: dotPulse 1.4s ease-in-out infinite; }
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* ─── Color classes ──────────────────────────────────────── */
+.c-orange { color: var(--orange); }
+.c-green  { color: var(--green);  }
+.c-red    { color: var(--red);    }
+.c-blue   { color: var(--blue);   }
+.c-yellow { color: var(--yellow); }
+.c-muted  { color: var(--muted);  }
+.c-text   { color: var(--text);   }
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.bb-btn {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.bb-btn:hover { border-color: var(--orange); color: var(--orange); }
+.bb-btn:active { opacity: 0.7; }
+.bb-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.bb-btn-green { border-color: var(--green); color: var(--green); }
+.bb-btn-green:hover { background: var(--green-d); }
+.bb-btn-red { border-color: var(--red); color: var(--red); }
+.bb-btn-red:hover { background: var(--red-d); }
+.bb-btn-orange { border-color: var(--orange); color: var(--orange); }
+.bb-btn-orange:hover { background: var(--orange-d); }
+
+/* ─── Toggle ─────────────────────────────────────────────── */
+.bb-toggle {
+  position: relative;
+  width: 32px;
+  height: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--dim);
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.bb-toggle.on { border-color: var(--green); background: var(--green-d); }
+.bb-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dim);
+  transition: all 0.2s;
+}
+.bb-toggle.on::after { left: 18px; background: var(--green); }
+
+/* ─── Input ──────────────────────────────────────────────── */
+.bb-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+.bb-input:focus { border-color: var(--orange); }
+.bb-input::placeholder { color: var(--dim); }
+
+/* ─── Tab bar ────────────────────────────────────────────── */
+.bb-tab {
+  padding: 6px 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  transition: all 0.15s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+}
+.bb-tab:hover { color: var(--text); }
+.bb-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+/* ─── Progress bar ───────────────────────────────────────── */
+.bb-bar { height: 3px; background: var(--border); overflow: hidden; }
+.bb-bar-fill { height: 100%; transition: width 0.4s ease; }
+
+/* ─── Blink animation ────────────────────────────────────── */
+@keyframes blink { 0%,100% {opacity:1} 50% {opacity:0.2} }
+.blink { animation: blink 1s step-start infinite; }
+
+/* ─── Monospace number ───────────────────────────────────── */
+.tabnum { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,12 @@
+{
+  "name": "mev-arb-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for MEV bot",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
